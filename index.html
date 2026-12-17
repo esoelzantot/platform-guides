@@ -14,11 +14,8 @@
   --head:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
   --body:"DM Sans","PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#160E0F;--card:#241819;--ink:#F8EFEF;--muted:#BBAAAC;--line:#3B2A2B;}
-}
-:root[data-theme="dark"]{--bg:#160E0F;--card:#241819;--ink:#F8EFEF;--muted:#BBAAAC;--line:#3B2A2B;}
 *{box-sizing:border-box}
+:root{color-scheme:light}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
 .wrap{max-width:980px;margin:0 auto;padding:24px 20px 72px}
@@ -93,7 +90,6 @@ footer img{height:84px;width:auto;flex:none}
 <header class="hero">
   <div class="tools">
     <button id="lang" type="button">中文</button>
-    <button id="theme" type="button">Dark mode</button>
   </div>
   <div class="hero-text">
     <h1 data-i="h1">Weekly Platform Dashboard</h1>
@@ -158,7 +154,6 @@ footer img{height:84px;width:auto;flex:none}
   </div>
   <div class="guide">
     <div class="row" style="--c:#FE0002"><h3 data-i="n_lang">Language</h3><p data-i="lang_p"></p></div>
-    <div class="row" style="--c:var(--ink)"><h3 data-i="n_mode">Display mode</h3><p data-i="mode_p"></p></div>
   </div>
 </section>
 
@@ -198,9 +193,8 @@ footer img{height:84px;width:auto;flex:none}
     h_read:"Reading the dashboard",
     c1:"Green",c1s:"Good, or solved",c2:"Orange",c2s:"In progress",c3:"Red",c3s:"Needs attention",
     n_lang:"Language",lang_p:"Use the <b>EN / 中文</b> button at the top right to switch between English and Chinese.",
-    n_mode:"Display mode",mode_p:"Use the <b>Dark / Light</b> button at the top right to change the screen mode.",
     foot:"Platform Team · Weekly performance report · Select the week in <b>Weeks</b>, and every tab follows.",
-    week:function(w){return "Week "+w},langBtn:"中文",dark:"Dark mode",light:"Light mode"
+    week:function(w){return "Week "+w},langBtn:"中文"
   },
   zh:{
     title:"每周平台数据看板：使用说明",
@@ -232,17 +226,15 @@ footer img{height:84px;width:auto;flex:none}
     h_read:"如何看懂看板",
     c1:"绿色",c1s:"好，或已解决",c2:"橙色",c2s:"进行中",c3:"红色",c3s:"需要关注",
     n_lang:"语言",lang_p:"点击右上角的 <b>EN / 中文</b> 按钮，在英文和中文之间切换。",
-    n_mode:"显示模式",mode_p:"点击右上角的 <b>深色 / 浅色</b> 按钮，切换屏幕模式。",
     foot:"平台团队 · 每周业绩报告 · 在<b>周报</b>页选周，所有页面都会跟着变。",
-    week:function(w){return "第"+w+"周"},langBtn:"EN",dark:"深色模式",light:"浅色模式"
+    week:function(w){return "第"+w+"周"},langBtn:"EN"
   }};
 
   var root=document.documentElement;
   var lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
-  var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
   var week="50";
   var chips=document.querySelectorAll(".chip"),tabs=document.querySelectorAll("#tabs .tab");
-  var langBtn=document.getElementById("lang"),themeBtn=document.getElementById("theme");
+  var langBtn=document.getElementById("lang");
 
   function render(){
     var d=T[lang];
@@ -252,8 +244,6 @@ footer img{height:84px;width:auto;flex:none}
     chips.forEach(function(c){c.textContent=d.week(c.dataset.w);c.setAttribute("aria-pressed",c.dataset.w===week?"true":"false")});
     tabs.forEach(function(t){t.querySelector("span").textContent=d.week(week)});
     langBtn.textContent=d.langBtn;
-    root.setAttribute("data-theme",dark?"dark":"light");
-    themeBtn.textContent=dark?d.light:d.dark;
   }
 
   chips.forEach(function(c){
@@ -266,7 +256,6 @@ footer img{height:84px;width:auto;flex:none}
     });
   });
   langBtn.addEventListener("click",function(){lang=lang==="en"?"zh":"en";render()});
-  themeBtn.addEventListener("click",function(){dark=!dark;render()});
   render();
 })();
 </script>
